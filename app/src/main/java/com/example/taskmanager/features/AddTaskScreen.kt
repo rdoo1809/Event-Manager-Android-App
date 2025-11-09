@@ -14,12 +14,21 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
 fun AddTaskScreen() {
+
+    var taskName by remember { mutableStateOf("") }
+    var taskDescription by remember { mutableStateOf("") }
+    var taskPriority by remember { mutableStateOf("") }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -40,22 +49,22 @@ fun AddTaskScreen() {
         )
 
         OutlinedTextField(
-            value = "",
-            onValueChange = {  },
+            value = taskName,
+            onValueChange = { taskName = it },
             label = { Text("Task Name") },
             modifier = Modifier.padding(vertical = 8.dp)
         )
 
         OutlinedTextField(
-            value = "",
-            onValueChange = { },
+            value = taskDescription,
+            onValueChange = { taskDescription = it },
             label = { Text("Task Description") },
             modifier = Modifier.padding(vertical = 8.dp)
         )
 
         OutlinedTextField(
-            value = "",
-            onValueChange = { },
+            value = taskPriority,
+            onValueChange = { taskPriority = it },
             label = { Text("Priority (High, Medium, Low)") },
             modifier = Modifier.padding(vertical = 8.dp)
         )
