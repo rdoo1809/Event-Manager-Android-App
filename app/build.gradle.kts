@@ -40,8 +40,9 @@ android {
 }
 
 dependencies {
+    implementation(libs.androidx.material3)
     val nav_version = "2.9.6"
-
+    implementation("androidx.compose.material:material-icons-extended:1.5.3") // match your Compose version
     implementation("androidx.navigation:navigation-compose:$nav_version")
             implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
