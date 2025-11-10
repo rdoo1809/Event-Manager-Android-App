@@ -1,5 +1,6 @@
 package com.example.taskmanager.navigation
 
+import android.net.Uri
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.PaddingValues
@@ -33,8 +34,9 @@ fun NavGraph(navController: NavHostController, innerPadding: PaddingValues) {
                 navArgument("eventTitle") { type = NavType.StringType }
             )
         ) { backStackEntry ->
-            val eventId = backStackEntry.arguments?.getInt("eventId") ?: -1
-            EventDetailScreen(eventId = eventId)
+            val encodedTitle = backStackEntry.arguments?.getString("eventTitle") ?: return@composable
+            val title = Uri.decode(encodedTitle)
+            EventDetailScreen(eventTitle = title, navController = navController)
         }
     }
 }
