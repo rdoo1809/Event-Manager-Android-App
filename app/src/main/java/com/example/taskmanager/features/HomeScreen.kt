@@ -24,7 +24,8 @@ import androidx.compose.ui.unit.dp
 import com.example.taskmanager.components.EventCard
 import dummyEvents
 import androidx.compose.material3.ExperimentalMaterial3Api
-import com.example.taskmanager.components.LocationDropdown
+import com.example.taskmanager.components.CategoryTabFilter
+import com.example.taskmanager.components.LocationDropdownFilter
 
 @RequiresApi(Build.VERSION_CODES.O)
 @OptIn(ExperimentalMaterial3Api::class)
@@ -62,25 +63,17 @@ fun HomeScreen(modifier: Modifier = Modifier) {
             )
 
             // Category Filter
-            LazyRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(8.dp)
-            ) {
-                items(categories) { category ->
-                    FilterChip(
-                        selected = selectedCategory == category,
-                        onClick = {
-                            selectedCategory = if (selectedCategory == category) null else category
-                        },
-                        label = { Text(category) }
-                    )
-                }
-            }
+            CategoryTabFilter(
+                categories = categories,
+                selectedCategory = selectedCategory,
+                onCategorySelected = { newCategory ->
+                    selectedCategory = newCategory
+                },
+                modifier = Modifier.fillMaxWidth()
+            )
 
             // Location Dropdown
-            LocationDropdown(locations = locations, selectedLocation = selectedLocation)
+            LocationDropdownFilter(locations = locations, selectedLocation = selectedLocation)
 
             // Event list
             LazyColumn(modifier = Modifier.padding(8.dp)) {
