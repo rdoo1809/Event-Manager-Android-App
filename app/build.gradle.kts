@@ -41,8 +41,12 @@ android {
 
 dependencies {
     implementation(libs.androidx.material3)
+    implementation(libs.androidx.activity.ktx)
+    implementation(libs.androidx.lifecycle.viewmodel.ktx)
+    implementation(libs.androidx.runtime)
+    implementation(libs.androidx.annotation.jvm)
     val nav_version = "2.9.6"
-    implementation("androidx.compose.material:material-icons-extended:1.5.3") // match your Compose version
+    implementation("androidx.compose.material:material-icons-extended:1.5.3")
     implementation("androidx.navigation:navigation-compose:$nav_version")
             implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

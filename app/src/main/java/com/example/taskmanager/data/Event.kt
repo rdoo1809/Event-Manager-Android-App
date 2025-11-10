@@ -1,6 +1,7 @@
 package com.example.taskmanager.data
 
 import java.time.LocalDateTime
+import java.util.Collections.emptyList
 
 data class Event (
     val title: String,
