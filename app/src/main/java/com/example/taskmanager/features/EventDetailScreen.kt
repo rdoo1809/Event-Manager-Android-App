@@ -32,6 +32,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.layout.ContentScale
@@ -49,7 +50,10 @@ fun EventDetailScreen(eventTitle: String, navController: NavHostController) {
     val event = dummyEvents.find { it.title == eventTitle }
 
     if (event == null) {
-        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center
+        ) {
             Text("Event not found!", style = MaterialTheme.typography.headlineMedium)
         }
         return
@@ -70,96 +74,112 @@ fun EventDetailScreen(eventTitle: String, navController: NavHostController) {
             )
         }
     ) { paddingValues ->
-        Column(
+        Surface(
             modifier = Modifier
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(paddingValues)
-                .padding(16.dp)
+                .padding(paddingValues),
+            color = MaterialTheme.colorScheme.background
         ) {
-            // Title
-            Text(
-                text = event.title,
-                style = MaterialTheme.typography.headlineLarge,
-                fontWeight = FontWeight.Bold
-            )
-            Spacer(Modifier.height(16.dp))
-
-            // Image
-            Card(
+            Column(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .height(220.dp),
-                shape = MaterialTheme.shapes.large
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(16.dp)
             ) {
-                Image(
-                    painter = painterResource(id = event.imageRes),
-                    contentDescription = event.title,
-                    modifier = Modifier.fillMaxSize(),
-                    contentScale = ContentScale.Crop
+                // Title
+                Text(
+                    text = event.title,
+                    style = MaterialTheme.typography.headlineLarge,
+                    fontWeight = FontWeight.Bold
                 )
-            }
-            Spacer(Modifier.height(24.dp))
+                Spacer(Modifier.height(16.dp))
 
-            // Description
-            Text(
-                text = event.description,
-                style = MaterialTheme.typography.bodyMedium,
-            )
-            Spacer(Modifier.height(16.dp))
-
-            // Categories
-            Text("Categories", style = MaterialTheme.typography.titleMedium)
-            Spacer(Modifier.height(8.dp))
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(event.category) { cat ->
-                    FilterChip(selected = true, onClick = { }, label = { Text(cat) })
+                // Image
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(220.dp),
+                    shape = MaterialTheme.shapes.large
+                ) {
+                    Image(
+                        painter = painterResource(id = event.imageRes),
+                        contentDescription = event.title,
+                        modifier = Modifier.fillMaxSize(),
+                        contentScale = ContentScale.Crop
+                    )
                 }
-            }
-            Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(24.dp))
 
-            // Date & Time
-            Text("Date & Time", style = MaterialTheme.typography.titleMedium)
-            Spacer(Modifier.height(4.dp))
-            val formatter = DateTimeFormatter.ofPattern("EEEE, MMMM d, yyyy")
-            val timeFormatter = DateTimeFormatter.ofPattern("h:mm a")
-            Text(
-                text = event.dateTime.format(formatter),
-                style = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.Medium
-            )
-            Text(
-                text = "at ${event.dateTime.format(timeFormatter)}",
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.primary
-            )
-            Spacer(Modifier.height(8.dp))
+                // Description
+                Text(
+                    text = event.description,
+                    style = MaterialTheme.typography.bodyMedium
+                )
+                Spacer(Modifier.height(16.dp))
 
-            // Location
-            Column {
-                Text("Location", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                // Categories
+                Text("Categories", style = MaterialTheme.typography.titleMedium)
+                Spacer(Modifier.height(8.dp))
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(event.category) { cat ->
+                        FilterChip(selected = true, onClick = { }, label = { Text(cat) })
+                    }
+                }
+                Spacer(Modifier.height(8.dp))
+
+                // Date & Time
+                Text("Date & Time", style = MaterialTheme.typography.titleMedium)
                 Spacer(Modifier.height(4.dp))
-                Text(event.location, style = MaterialTheme.typography.bodyLarge)
-            }
-            Spacer(Modifier.height(8.dp))
+                val formatter = DateTimeFormatter.ofPattern("EEEE, MMMM d, yyyy")
+                val timeFormatter = DateTimeFormatter.ofPattern("h:mm a")
+                Text(
+                    text = event.dateTime.format(formatter),
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.Medium
+                )
+                Text(
+                    text = "at ${event.dateTime.format(timeFormatter)}",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Spacer(Modifier.height(8.dp))
 
-            // Price
-            Text(text = "Ticket Price: $${"%.2f".format(event.price)}",
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.primary)
-            Spacer(Modifier.height(48.dp))
+                // Location
+                Column {
+                    Text(
+                        "Location",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Text(event.location, style = MaterialTheme.typography.bodyLarge)
+                }
+                Spacer(Modifier.height(8.dp))
 
-            // Buy Tickets Button
-            Button(
-                onClick = { },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(56.dp),
-                shape = MaterialTheme.shapes.large
-            ) {
-                Text("Buy Tickets", fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+                // Price
+                Text(
+                    text = "Ticket Price: $${"%.2f".format(event.price)}",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Spacer(Modifier.height(48.dp))
+
+                // Buy Tickets Button
+                Button(
+                    onClick = { },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(56.dp),
+                    shape = MaterialTheme.shapes.large
+                ) {
+                    Text(
+                        "Buy Tickets",
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
+                Spacer(Modifier.height(8.dp))
             }
-            Spacer(Modifier.height(8.dp))
         }
     }
 }
