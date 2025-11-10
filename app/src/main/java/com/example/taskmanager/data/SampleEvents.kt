@@ -4,7 +4,6 @@ import com.example.taskmanager.data.Event
 import java.time.LocalDateTime
 import com.example.taskmanager.R
 
-
 @RequiresApi(Build.VERSION_CODES.O)
 val dummyEvents = listOf(
     // Music

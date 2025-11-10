@@ -24,13 +24,14 @@ import androidx.compose.ui.unit.dp
 import com.example.taskmanager.components.EventCard
 import dummyEvents
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.navigation.NavHostController
 import com.example.taskmanager.components.CategoryTabFilter
 import com.example.taskmanager.components.LocationDropdownFilter
 
 @RequiresApi(Build.VERSION_CODES.O)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen(modifier: Modifier = Modifier) {
+fun HomeScreen(navController: NavHostController, modifier: Modifier = Modifier) {
     // Category filter
     val categories = listOf("Music", "Sports", "Workshop", "Exhibition")
     var selectedCategory by remember { mutableStateOf<String?>(null) }
@@ -78,7 +79,7 @@ fun HomeScreen(modifier: Modifier = Modifier) {
             // Event list
             LazyColumn(modifier = Modifier.padding(8.dp)) {
                 items(filteredEvents) { event ->
-                    EventCard(event = event)
+                    EventCard(event = event, navController = navController)
                 }
             }
         }

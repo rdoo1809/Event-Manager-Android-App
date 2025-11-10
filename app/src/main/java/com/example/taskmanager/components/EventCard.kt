@@ -23,12 +23,15 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.rememberNavController
 import com.example.taskmanager.data.Event
 import java.time.format.DateTimeFormatter
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
-fun EventCard(event: Event, modifier: Modifier = Modifier) {
+fun EventCard(event: Event, navController: NavHostController, modifier: Modifier = Modifier) {
     val context = LocalContext.current
 
     Card(
@@ -36,7 +39,7 @@ fun EventCard(event: Event, modifier: Modifier = Modifier) {
             .fillMaxWidth()
             .padding(8.dp)
             .clickable {
-                Toast.makeText(context, event.title, Toast.LENGTH_SHORT).show()
+                navController.navigate("event_details/${event.title}")
             },
         elevation = CardDefaults.cardElevation(6.dp),
         shape = MaterialTheme.shapes.large
