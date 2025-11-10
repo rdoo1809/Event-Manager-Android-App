@@ -19,11 +19,13 @@ import androidx.compose.ui.Modifier
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LocationDropdownFilter(
-    locations: List<String>,
-    selectedLocation: MutableState<String?>
+    locations: List<String>,        //list of locations to pop dropdown
+    selectedLocation: MutableState<String?>     //stores currently selected
 ) {
+    //tracks whether dropdown is open or not
     var expanded by remember { mutableStateOf(false) }
 
+    //dropdown container
     ExposedDropdownMenuBox(
         expanded = expanded,
         onExpandedChange = { expanded = it },
@@ -41,6 +43,7 @@ fun LocationDropdownFilter(
 
         )
 
+        //container for dropdown options - one menuitem for each location
         ExposedDropdownMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false }

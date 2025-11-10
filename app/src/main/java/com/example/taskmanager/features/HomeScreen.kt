@@ -2,15 +2,14 @@ package com.example.taskmanager.features
 
 import android.os.Build
 import androidx.annotation.RequiresApi
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -32,15 +31,15 @@ import com.example.taskmanager.components.LocationDropdownFilter
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(navController: NavHostController, modifier: Modifier = Modifier) {
-    // Category filter
+    //category filter
     val categories = listOf("Music", "Sports", "Workshop", "Exhibition")
     var selectedCategory by remember { mutableStateOf<String?>(null) }
 
-    // Location filter
+    //location filter
     val locations = listOf("All Locations","Toronto", "Vancouver", "Montreal")
     val selectedLocation = remember { mutableStateOf<String?>("All Locations") }
 
-    // Filter events based on selected category and location
+    //filter events based on selected category and location
     val filteredEvents = remember(selectedCategory, selectedLocation.value) {
         dummyEvents.filter { event ->
             val categoryMatch = selectedCategory?.let { event.category.contains(it) } ?: true
@@ -57,13 +56,14 @@ fun HomeScreen(navController: NavHostController, modifier: Modifier = Modifier) 
         color = MaterialTheme.colorScheme.background
     ) {
         Column {
+            Spacer(modifier = Modifier.height(16.dp))
             Text(
                 text = "All Events",
                 style = MaterialTheme.typography.headlineMedium,
                 modifier = Modifier.padding(8.dp)
             )
 
-            // Category Filter
+            //category Filter
             CategoryTabFilter(
                 categories = categories,
                 selectedCategory = selectedCategory,
@@ -73,10 +73,10 @@ fun HomeScreen(navController: NavHostController, modifier: Modifier = Modifier) 
                 modifier = Modifier.fillMaxWidth()
             )
 
-            // Location Dropdown
+            //location Dropdown
             LocationDropdownFilter(locations = locations, selectedLocation = selectedLocation)
 
-            // Event list
+            //event list
             LazyColumn(modifier = Modifier.padding(8.dp)) {
                 items(filteredEvents) { event ->
                     EventCard(event = event, navController = navController)

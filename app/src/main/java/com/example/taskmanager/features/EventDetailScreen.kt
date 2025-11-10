@@ -6,7 +6,6 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,8 +16,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowBackIosNew
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -34,20 +31,22 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
+import com.example.taskmanager.data.EventViewModel
 import java.time.format.DateTimeFormatter
-import dummyEvents
 
 @RequiresApi(Build.VERSION_CODES.O)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun EventDetailScreen(eventTitle: String, navController: NavHostController) {
-    val event = dummyEvents.find { it.title == eventTitle }
+fun EventDetailScreen(viewModel: EventViewModel, navController: NavHostController) {
+    //accept the viewmodel as param - collect the state
+    val event = viewModel.selectedEvent.collectAsState().value
 
     if (event == null) {
         Box(
@@ -86,7 +85,7 @@ fun EventDetailScreen(eventTitle: String, navController: NavHostController) {
                     .verticalScroll(rememberScrollState())
                     .padding(16.dp)
             ) {
-                // Title
+                //title
                 Text(
                     text = event.title,
                     style = MaterialTheme.typography.headlineLarge,
@@ -94,7 +93,7 @@ fun EventDetailScreen(eventTitle: String, navController: NavHostController) {
                 )
                 Spacer(Modifier.height(16.dp))
 
-                // Image
+                //image
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -110,14 +109,14 @@ fun EventDetailScreen(eventTitle: String, navController: NavHostController) {
                 }
                 Spacer(Modifier.height(24.dp))
 
-                // Description
+                //description
                 Text(
                     text = event.description,
                     style = MaterialTheme.typography.bodyMedium
                 )
                 Spacer(Modifier.height(16.dp))
 
-                // Categories
+                //categories
                 Text("Categories", style = MaterialTheme.typography.titleMedium)
                 Spacer(Modifier.height(8.dp))
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -127,7 +126,7 @@ fun EventDetailScreen(eventTitle: String, navController: NavHostController) {
                 }
                 Spacer(Modifier.height(8.dp))
 
-                // Date & Time
+                //datetime
                 Text("Date & Time", style = MaterialTheme.typography.titleMedium)
                 Spacer(Modifier.height(4.dp))
                 val formatter = DateTimeFormatter.ofPattern("EEEE, MMMM d, yyyy")
@@ -144,7 +143,7 @@ fun EventDetailScreen(eventTitle: String, navController: NavHostController) {
                 )
                 Spacer(Modifier.height(8.dp))
 
-                // Location
+                //location
                 Column {
                     Text(
                         "Location",
@@ -156,7 +155,7 @@ fun EventDetailScreen(eventTitle: String, navController: NavHostController) {
                 }
                 Spacer(Modifier.height(8.dp))
 
-                // Price
+                //price
                 Text(
                     text = "Ticket Price: $${"%.2f".format(event.price)}",
                     style = MaterialTheme.typography.titleMedium,
@@ -164,7 +163,7 @@ fun EventDetailScreen(eventTitle: String, navController: NavHostController) {
                 )
                 Spacer(Modifier.height(48.dp))
 
-                // Buy Tickets Button
+                //buy tickets
                 Button(
                     onClick = { },
                     modifier = Modifier

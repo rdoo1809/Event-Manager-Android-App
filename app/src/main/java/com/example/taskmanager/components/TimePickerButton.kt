@@ -16,7 +16,7 @@ import java.time.format.DateTimeFormatter
 fun TimePickerButton(selectedTime: MutableState<LocalTime>) {
     val context = LocalContext.current
     val now = LocalTime.now()
-    val formatter = DateTimeFormatter.ofPattern("HH:mm") // 24-hour format
+    val formatter = DateTimeFormatter.ofPattern("HH:mm")
 
     Button(onClick = {
         TimePickerDialog(
@@ -26,7 +26,7 @@ fun TimePickerButton(selectedTime: MutableState<LocalTime>) {
             },
             now.hour,
             now.minute,
-            true // 24-hour format
+            true
         ).show()
     }) {
         Text(text = selectedTime.value.format(formatter))

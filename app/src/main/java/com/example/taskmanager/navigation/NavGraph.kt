@@ -2,14 +2,18 @@ package com.example.taskmanager.navigation
 
 import android.net.Uri
 import android.os.Build
+import androidx.activity.ComponentActivity
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
+import com.example.taskmanager.data.EventViewModel
 import com.example.taskmanager.features.AddTaskScreen
 import com.example.taskmanager.features.EventDetailScreen
 import com.example.taskmanager.features.HomeScreen
@@ -28,15 +32,14 @@ fun NavGraph(navController: NavHostController, innerPadding: PaddingValues) {
         composable(route = "settings") { SettingsScreen() }
         composable(route = "add_task") { AddTaskScreen() }
 
+        //event details route
         composable(
-            route = "event_details/{eventTitle}",
-            arguments = listOf(
-                navArgument("eventTitle") { type = NavType.StringType }
-            )
-        ) { backStackEntry ->
-            val encodedTitle = backStackEntry.arguments?.getString("eventTitle") ?: return@composable
-            val title = Uri.decode(encodedTitle)
-            EventDetailScreen(eventTitle = title, navController = navController)
+            route = "event_details",
+        ) {
+            //get an instance of eventviewmodel - able to share same viewmodel across screens
+            val context = LocalContext.current
+            val viewModel: EventViewModel = viewModel(viewModelStoreOwner = context as ComponentActivity)
+            EventDetailScreen(viewModel = viewModel, navController = navController)
         }
     }
 }

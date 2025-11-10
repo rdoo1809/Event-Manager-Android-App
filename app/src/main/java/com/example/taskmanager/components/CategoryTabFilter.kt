@@ -13,8 +13,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 
 @Composable
 fun CategoryTabFilter(
-    categories: List<String>,
-    selectedCategory: String?,
+    categories: List<String>,   //list of catogires to display as chips
+    selectedCategory: String?,  //currently selected category - set by event below
     onCategorySelected: (String?) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -25,10 +25,11 @@ fun CategoryTabFilter(
             .padding(8.dp)
     ) {
         items(categories) { category ->
+            //each category gets a chip
             FilterChip(
                 selected = selectedCategory == category,
                 onClick = {
-                    // Toggle: if already selected → deselect (null), else select this one
+                    //toggles selected on/off on click
                     onCategorySelected(if (selectedCategory == category) null else category)
                 },
                 label = { Text(category) }
