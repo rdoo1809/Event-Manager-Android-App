@@ -83,7 +83,6 @@ fun EventDetailScreen(eventTitle: String, navController: NavHostController) {
                 style = MaterialTheme.typography.headlineLarge,
                 fontWeight = FontWeight.Bold
             )
-
             Spacer(Modifier.height(16.dp))
 
             // Image
@@ -100,8 +99,14 @@ fun EventDetailScreen(eventTitle: String, navController: NavHostController) {
                     contentScale = ContentScale.Crop
                 )
             }
-
             Spacer(Modifier.height(24.dp))
+
+            // Description
+            Text(
+                text = event.description,
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            Spacer(Modifier.height(16.dp))
 
             // Categories
             Text("Categories", style = MaterialTheme.typography.titleMedium)
@@ -111,10 +116,9 @@ fun EventDetailScreen(eventTitle: String, navController: NavHostController) {
                     FilterChip(selected = true, onClick = { }, label = { Text(cat) })
                 }
             }
+            Spacer(Modifier.height(8.dp))
 
-            Spacer(Modifier.height(32.dp))
-
-            // Date & Time (label + value on new line)
+            // Date & Time
             Text("Date & Time", style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(4.dp))
             val formatter = DateTimeFormatter.ofPattern("EEEE, MMMM d, yyyy")
@@ -129,17 +133,25 @@ fun EventDetailScreen(eventTitle: String, navController: NavHostController) {
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.primary
             )
-
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(8.dp))
 
             // Location
-            DetailRow(label = "Location", value = event.location)
+            Column {
+                Text("Location", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                Spacer(Modifier.height(4.dp))
+                Text(event.location, style = MaterialTheme.typography.bodyLarge)
+            }
+            Spacer(Modifier.height(8.dp))
 
+            // Price
+            Text(text = "Ticket Price: $${"%.2f".format(event.price)}",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.height(48.dp))
 
             // Buy Tickets Button
             Button(
-                onClick = { /* TODO: Ticket purchase */ },
+                onClick = { },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(56.dp),
@@ -147,17 +159,7 @@ fun EventDetailScreen(eventTitle: String, navController: NavHostController) {
             ) {
                 Text("Buy Tickets", fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
             }
-
-            Spacer(Modifier.height(32.dp)) // Extra space at bottom
+            Spacer(Modifier.height(8.dp))
         }
-    }
-}
-
-@Composable
-fun DetailRow(label: String, value: String) {
-    Column {
-        Text(label, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
-        Spacer(Modifier.height(4.dp))
-        Text(value, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
     }
 }

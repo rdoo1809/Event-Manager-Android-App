@@ -7,5 +7,7 @@ data class Event (
     val imageRes: Int,
     val category: List<String> = emptyList(),
     val dateTime: LocalDateTime,
-    val location: String
+    val location: String,
+    val description: String,
+    val price: Double
 )

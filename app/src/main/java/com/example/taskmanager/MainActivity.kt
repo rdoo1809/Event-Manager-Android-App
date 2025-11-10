@@ -31,13 +31,13 @@ class MainActivity : ComponentActivity() {
 
                 Scaffold(
                     bottomBar = { BottomNavigationBar(navController) },
-                    floatingActionButton = {
-                        FabButton(
-                            onAddClick = {
-                                navController.navigate("add_task")
-                            }
-                        )
-                    }
+//                    floatingActionButton = {
+//                        FabButton(
+//                            onAddClick = {
+//                                navController.navigate("add_task")
+//                            }
+//                        )
+//                    }
                 ) { innerPadding ->
                     NavGraph(
                         navController = navController,

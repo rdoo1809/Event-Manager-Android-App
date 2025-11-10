@@ -80,7 +80,7 @@ fun EventCard(event: Event, navController: NavHostController, modifier: Modifier
 
                 // Date & Time
                 Text(
-                    text = event.dateTime.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")),
+                    text = event.dateTime.format(DateTimeFormatter.ofPattern("MMM d, yyyy • h:mm a")),
                     style = MaterialTheme.typography.bodySmall
                 )
 
